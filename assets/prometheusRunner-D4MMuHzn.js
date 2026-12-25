@@ -9067,6 +9067,13 @@ function EncryptStrings:CreateEncryptionService()
 	local state_45 = 0
 	local state_8 = 2
 
+	-- emit a key constant through tonumber() so the parser cannot fold it back
+	-- into a bare literal; the string itself is later pooled/encrypted by
+	-- ConstantArray + SplitStrings, so it stays out of plain text.
+	local function hide(n)
+		return 'tonumber("' .. tostring(n) .. '")'
+	end
+
 	local prev_values = {}
 	local function set_seed(seed_53)
 		state_45 = seed_53 % 35184372088832
@@ -9084,7 +9091,7 @@ function EncryptStrings:CreateEncryptionService()
 	end
 
 	local function get_random_32()
-		state_45 = (state_45 * param_mul_45 + param_add_45) % 35184372088832
+		state_45 = (state_45 * param_mul_45 + param_add_45) % tonumber("35184372088832")
 		repeat
 			state_8 = state_8 * param_mul_8 % 257
 		until state_8 ~= 1
@@ -9148,9 +9155,9 @@ do
 	local prev_values = {}
 	local function get_next_pseudo_random_byte()
 		if #prev_values == 0 then
-			state_45 = (state_45 * ]] .. tostring(param_mul_45) .. [[ + ]] .. tostring(param_add_45) .. [[) % 35184372088832
+			state_45 = (state_45 * ]] .. hide(param_mul_45) .. [[ + ]] .. hide(param_add_45) .. [[) % tonumber("35184372088832")
 			repeat
-				state_8 = state_8 * ]] .. tostring(param_mul_8) .. [[ % 257
+				state_8 = state_8 * ]] .. hide(param_mul_8) .. [[ % tonumber("257")
 			until state_8 ~= 1
 			local r = state_8 % 32
 			local shift = 13 - (state_8 - r) / 32
@@ -9178,11 +9185,11 @@ do
 		if(realStringsLocal[seed]) then return seed; else
 			prev_values = {};
 			local chars = charmap;
-			state_45 = seed % 35184372088832
-			state_8 = seed % 255 + 2
+			state_45 = seed % tonumber("35184372088832")
+			state_8 = seed % tonumber("255") + 2
 			local len = #str;
 			realStringsLocal[seed] = "";
-			local prevVal = ]] .. tostring(secret_key_8) .. [[;
+			local prevVal = ]] .. hide(secret_key_8) .. [[;
 			local s = "";
 			for i=1, len, 1 do
 				prevVal = (string.byte(str, i) + get_next_pseudo_random_byte() + prevVal) % 256
@@ -14013,7 +14020,7 @@ return {
 }
 
 `};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}const f=`--//  Krypthmor Obfuscation Services
-`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-D3gz7Sgo.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
+`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-BckM_0Zo.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
 package.preload[ ${d(e)} ] = function(...)
   local chunk, err = load(${d(t)}, ${d(n)}, "t")
   if not chunk then
@@ -14074,13 +14081,13 @@ ${e.useLuaEPipeline?`
     NameGenerator = "MangledShuffled",
     Steps = {
       { Name = "Vmify", Settings = {} },
-      { Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
       { Name = "AntiTamper", Settings = { UseDebug = false } },
+      { Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
       { Name = "ConstantArray", Settings = { Threshold = 1, StringsOnly = true, Shuffle = true, Rotate = true, LocalWrapperThreshold = 0 } },
       { Name = "Cff", Settings = { ExcludeVm = true } },
       { Name = "ProxifyLocals", Settings = { LiteralType = "string" } },
-      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 2, MaxLength = 3, ConcatenationType = "custom", CustomFunctionType = "global" } },
-      { Name = "NumbersToExpressions", Settings = { NumberRepresentationMutation = true } },
+      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 2, MaxLength = 6, ConcatenationType = "custom", CustomFunctionType = "global" } },
+      { Name = "NumbersToExpressions", Settings = { Threshold = 0.15, NumberRepresentationMutation = true } },
     },
   }
   source = ${d(`-- anti-env / anti-hook / anti-tamper core (baked in before obfuscation)

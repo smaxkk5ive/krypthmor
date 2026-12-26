@@ -14020,7 +14020,7 @@ return {
 }
 
 `};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}const f=`--//  Krypthmor Obfuscation Services
-`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-BOgX9fo8.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
+`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-B5Py_zLU.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
 package.preload[ ${d(e)} ] = function(...)
   local chunk, err = load(${d(t)}, ${d(n)}, "t")
   if not chunk then
@@ -15268,12 +15268,20 @@ print = function(...)
   pushLog("info", ...)
 end
 
+warn = function(...)
+  pushLog("warn", ...)
+end
+
 local ok, err = xpcall(function()
   local chunk, loadErr = load(${d(e.source)}, ${d(e.filename)}, "t")
   if not chunk then
     error(loadErr)
   end
-  chunk()
+  local ret = chunk()
+  local mt = type(ret) == "table" and getmetatable(ret) or nil
+  if type(ret) == "function" or (type(mt) == "table" and type(mt.__call) == "function") then
+    ret()
+  end
 end, debug.traceback)
 
 if not ok then

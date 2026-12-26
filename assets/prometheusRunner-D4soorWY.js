@@ -14019,8 +14019,7 @@ return {
     Presets = Presets;
 }
 
-`};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}const f=`--//  Krypthmor Obfuscation Services
-`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-B5Py_zLU.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
+`};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}let f=null;function p(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function m(){return f||=import(`./dist-DpnESx5V.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const h=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
 package.preload[ ${d(e)} ] = function(...)
   local chunk, err = load(${d(t)}, ${d(n)}, "t")
   if not chunk then
@@ -14028,9 +14027,9 @@ package.preload[ ${d(e)} ] = function(...)
   end
   return chunk(...)
 end`}).join(`
-`);function _(e){return`
+`);function g(e){return`
 _G.arg = _G.arg or {}
-${g}
+${h}
 
 local logs = {}
 local unpackFn = table.unpack or unpack
@@ -15250,7 +15249,7 @@ end)
 end, debug.traceback)
 
 return { ok = ok, output = ok and outputOrError or "", error = ok and "" or outputOrError, logs = logs }
-`}function v(e){return`
+`}function _(e){return`
 local logs = {}
 local unpackFn = table.unpack or unpack
 local function pushLog(level, ...)
@@ -15289,5 +15288,4 @@ if not ok then
 end
 
 return { ok = ok, output = "", error = ok and "" or err, logs = logs }
-`}function y(e){return Array.isArray(e)?e.map(e=>({level:e.level===`warn`||e.level===`error`||e.level===`debug`?e.level:`info`,message:String(e.message??``)})):[]}async function b(e){let t=[],n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0});let t=_(e),r=await n.doString(t);if(r.ok===!1)return{ok:!1,error:String(r.error??`Prometheus failed`),logs:y(r.logs)};let i=String(r.output??``);return e.useLuaEPipeline&&(i=`return setmetatable({}, {__call = function(...) ${i} end})`),i=f+`--// This file was protected by Krypthmor 1.0 --
-`+i,{ok:!0,output:i,logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:t}}finally{n?.global.close()}}async function x(e,t){let n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0}),t&&n.global.set?.(`__prometheusPushLog`,(e,...n)=>{t({level:e===`warn`||e===`error`||e===`debug`?e:`info`,message:n.map(e=>String(e)).join(` `)})});let r=await n.doString(v(e));return r.ok===!1?{ok:!1,error:String(r.error??`Script execution failed`),logs:y(r.logs)}:{ok:!0,output:f+String(r.output??``),logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:[]}}finally{n?.global.close()}}export{c as n,x as runLuaScript,b as runPrometheus,o as t};
+`}function v(e){return Array.isArray(e)?e.map(e=>({level:e.level===`warn`||e.level===`error`||e.level===`debug`?e.level:`info`,message:String(e.message??``)})):[]}async function y(e){let t=[],n=null;try{n=await new(await(m()))(p(l)).createEngine({openStandardLibs:!0});let t=g(e),r=await n.doString(t);if(r.ok===!1)return{ok:!1,error:String(r.error??`Prometheus failed`),logs:v(r.logs)};let i=String(r.output??``);return e.useLuaEPipeline&&(i=`return setmetatable({}, {__call = function(...) ${i} end})`),i=i,{ok:!0,output:i,logs:v(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:t}}finally{n?.global.close()}}async function b(e,t){let n=null;try{n=await new(await(m()))(p(l)).createEngine({openStandardLibs:!0}),t&&n.global.set?.(`__prometheusPushLog`,(e,...n)=>{t({level:e===`warn`||e===`error`||e===`debug`?e:`info`,message:n.map(e=>String(e)).join(` `)})});let r=await n.doString(_(e));return r.ok===!1?{ok:!1,error:String(r.error??`Script execution failed`),logs:v(r.logs)}:{ok:!0,output:String(r.output??``),logs:v(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:[]}}finally{n?.global.close()}}export{c as n,b as runLuaScript,y as runPrometheus,o as t};

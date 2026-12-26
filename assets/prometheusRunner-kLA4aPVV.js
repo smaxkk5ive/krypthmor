@@ -14020,7 +14020,7 @@ return {
 }
 
 `};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}const f=`--//  Krypthmor Obfuscation Services
-`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-BckM_0Zo.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
+`;let p=null;function m(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function h(){return p||=import(`./dist-BOgX9fo8.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const g=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
 package.preload[ ${d(e)} ] = function(...)
   local chunk, err = load(${d(t)}, ${d(n)}, "t")
   if not chunk then
@@ -14073,6 +14073,1021 @@ local ok, outputOrError = xpcall(function()
   local source = ${d(e.source)}
   local filename = ${d(e.filename)}
 ${e.useLuaEPipeline?`
+  -- Krypthmor 1.0 guard: obfuscated in its own lighter pass (no Vmify/Cff) and
+  -- prepended as a standalone chunk so it runs before the payload loads.
+  local guardSource = ${d(`local type_ = type
+local __KRYPTH_WARN = warn or function(...) end
+local __KRYPTH_GUARD_OK = pcall(function()
+if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+local warn = warn or function(...) end
+local __KRYPTH_EDG_RUNTIME_KEY = 0
+do
+	local function __KRYPTH_TAMPER_EXEC()
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local failures = 0
+	local EdG = 1149093411
+	local EdG_expected = 1149093411
+	local EdG_index = 0
+	local function __KRYPTH_EDG_STEP(state, outcome, label, index)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local label_hash = 0
+	label = tostring(label or "")
+	for byte_index = 1, #label do
+		label_hash = (label_hash * 33 + string.byte(label, byte_index)) % 2147483647
+	end
+	return (state * 48271 + outcome * 69621 + index * 97 + label_hash) % 2147483647
+end
+	local function check(name, callback)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local ok = pcall(callback)
+	EdG_index = EdG_index + (1)
+	local label = tostring(name or "")
+	EdG = __KRYPTH_EDG_STEP(EdG, ok and 1 or 0, label, EdG_index)
+	EdG_expected = __KRYPTH_EDG_STEP(EdG_expected, 1, label, EdG_index)
+	if not ok then
+		failures = failures + (1)
+	end
+	return ok
+end
+	check("client dev console visibility api", (function()
+	local starterGui = game:GetService("StarterGui")
+	local success, isOpen = pcall((function()
+	return starterGui:GetCore("DevConsoleVisible")
+end))
+	if not success or typeof(isOpen) ~= "boolean" then
+		error("", 0)
+	end
+end))
+	local function verify_header_xor(tdvc_table, header_sig)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	if type_(tdvc_table) ~= "table" or type_(tdvc_table[1]) ~= "number" or type_(tdvc_table[2]) ~= "number" or bit32.bxor(tdvc_table[1], tdvc_table[2]) ~= header_sig then
+		error("", 0)
+	end
+	return true
+end
+	local function verify_watermark(const_pool)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local watermark = type_(const_pool) == "table" and const_pool[2] or nil
+	if type_(watermark) ~= "string" or #watermark ~= 64 then
+		error("", 0)
+	end
+	return true
+end
+	check("integrity/header xor", (function()
+	verify_header_xor({ 181, 71 }, 242)
+end))
+	check("integrity/watermark length", (function()
+	verify_watermark({ [2] = ("-- Protected by Krypthmor 1.0 --                            " .. "    ") })
+end))
+	local seeds = { { 178, 88, 248, 47, 250, 117, 98, 2, 221, 251, 157, 37, 202, 135, 40, 40, 96, 177, 5, 192, 254, 204 }, { 113, 117, 87, 127, 69, 35, 65, 59, 27, 191, 91, 185, 134, 91, 76, 149, 90, 211 }, { 220, 98, 91, 122, 154, 177, 17, 181, 120, 78, 177, 243, 204, 65 } }
+	for seed_index, seed in ipairs(seeds) do
+		check("integrity/key seed " .. seed_index .. " shape and byte range", (function()
+	if type_(seed) ~= "table" or #seed < 12 or #seed > 24 then
+		error("", 0)
+	end
+	for byte_index = 1, #seed do
+		local byte = seed[byte_index]
+		if type_(byte) ~= "number" or byte % 1 ~= 0 or byte < 1 or byte > 255 then
+			error("", 0)
+		end
+	end
+end))
+	end
+	check("integrity/key hash", (function()
+	local seed_hash, seed_count = 0, 0
+	for seed_index, seed in ipairs(seeds) do
+		for byte_index = 1, #seed do
+			local byte = seed[byte_index]
+			seed_count = seed_count + (1)
+			seed_hash = (seed_hash * 257 + byte + seed_count) % 2147483647
+		end
+		if seed_index == 1 or seed_index == 2 then
+			seed_count = seed_count + (1)
+			local separator = (seed_index == 1 and 257 or 263)
+			seed_hash = (seed_hash * 257 + separator + seed_count) % 2147483647
+		end
+	end
+	if seed_hash ~= 1928494952 then
+		error("", 0)
+	end
+end))
+	check("integrity/xor self-test", (function()
+	if bit32.bxor(165, 60) ~= 153 or bit32.bxor(153, 60) ~= 165 then
+		error("", 0)
+	end
+end))
+	local function fail(message)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	error(tostring(message), 0)
+end
+	local function expect(condition, message)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	if not condition then
+		fail(message)
+	end
+end
+	local function exact(label, actual, expected)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	if actual ~= expected then
+		fail(string.format("%s: expected %.17g, got %.17g", label, expected, actual))
+	end
+end
+	local function exactUDim2(label, actual, xScale, xOffset, yScale, yOffset)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	exact(label .. ".X.Scale", actual.X.Scale, xScale)
+	exact(label .. ".X.Offset", actual.X.Offset, xOffset)
+	exact(label .. ".Y.Scale", actual.Y.Scale, yScale)
+	exact(label .. ".Y.Offset", actual.Y.Offset, yOffset)
+end
+	local function exactVector2(label, actual, x, y)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	exact(label .. ".X", actual.X, x)
+	exact(label .. ".Y", actual.Y, y)
+end
+	local function near(label, actual, expected, tolerance)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	if actual ~= actual or math.abs(actual - expected) > tolerance then
+		fail(string.format("%s: expected %.17g +/- %.3g, got %.17g", label, expected, tolerance, actual))
+	end
+end
+	local function nearUDim2(label, actual, xScale, xOffset, yScale, yOffset, tolerance)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	near(label .. ".X.Scale", actual.X.Scale, xScale, tolerance)
+	near(label .. ".X.Offset", actual.X.Offset, xOffset, tolerance)
+	near(label .. ".Y.Scale", actual.Y.Scale, yScale, tolerance)
+	near(label .. ".Y.Offset", actual.Y.Offset, yOffset, tolerance)
+end
+	local function nearVector2(label, actual, x, y, tolerance)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	near(label .. ".X", actual.X, x, tolerance)
+	near(label .. ".Y", actual.Y, y, tolerance)
+end
+	local function checkCMetadata(label, callback, expectedName)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local source, line, name, argumentCount, isVariadic, identity = debug.info(callback, "slnaf")
+	expect(source == "[C]", label .. " source was " .. tostring(source))
+	expect(line == -1, label .. " line was " .. tostring(line))
+	expect(name == expectedName, label .. " name was " .. tostring(name))
+	expect(argumentCount == 0, label .. " argument count was " .. tostring(argumentCount))
+	expect(isVariadic == true, label .. " was not variadic")
+	expect(rawequal(identity, callback), label .. " function identity changed")
+end
+	local function checkNativeIntegrity(label, callback, expectedName)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	checkCMetadata(label, callback, expectedName)
+	local baseEnvironment = getfenv(0)
+	local before = getfenv(callback)
+	expect(rawequal(before, baseEnvironment), label .. " environment identity split")
+	expect(not pcall(setfenv, callback, {}), label .. " accepted setfenv")
+	expect(rawequal(getfenv(callback), before), label .. " environment changed after failed setfenv")
+	local environment = (function() if type_(getgenv) == "function" then return getgenv() else return baseEnvironment end end)()
+	local isCClosure = rawget(environment, "iscclosure")
+	local isLClosure = rawget(environment, "islclosure")
+	if type_(isCClosure) == "function" then
+		expect(isCClosure(callback), label .. " iscclosure mismatch")
+	end
+	if type_(isLClosure) == "function" then
+		expect(not isLClosure(callback), label .. " islclosure mismatch")
+	end
+end
+	local function expectError(label, callback)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local ok = pcall(callback)
+	expect(not ok, label .. " did not raise")
+end
+	local canonicalXpcall = xpcall
+	local expectXError
+	expectXError = (function(label, nativeTarget, callback)
+	local handlerCalls = 0
+	local frames
+	local ok, message = canonicalXpcall(callback, (function(value)
+	handlerCalls = handlerCalls + (1)
+	frames = { debug.info(2, "f"), debug.info(3, "f"), debug.info(4, "f"), debug.info(5, "f") }
+	return tostring(value)
+end))
+	expect(not ok, label .. " did not raise")
+	expect(handlerCalls == 1, label .. " error handler count mismatch")
+	expect(type_(message) == "string" and #message > 0, label .. " did not return an error string")
+	expect(type_(frames) == "table", label .. " did not capture error frames")
+	expect(rawequal(frames[1], nativeTarget), label .. " native error frame changed")
+	expect(rawequal(frames[2], callback), label .. " callback frame changed")
+	expect(rawequal(frames[3], canonicalXpcall), label .. " xpcall frame changed")
+	expect(rawequal(frames[4], expectXError), label .. " helper frame changed")
+end)
+	local function safe_loadstring(chunk, chunkname)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	if type_(chunk) ~= "string" then
+		return nil, "invalid chunk type"
+	end
+	local environment = (type_(getfenv) == "function" and getfenv(0)) or _G
+	local real_load = (environment and rawget(environment, "loadstring")) or (environment and rawget(environment, "load")) or loadstring or load
+	if type_(real_load) ~= "function" then
+		return nil, "compiler unavailable"
+	end
+	local ok, fn, load_error = pcall(real_load, chunk, chunkname)
+	if ok and type_(fn) == "function" then
+		return fn
+	end
+	return nil, load_error or fn or "compile failed"
+end
+	local function format_krypth_error(err_msg, pc, line_map)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	local body = tostring(err_msg)
+	local _, parsed_body = string.match(body, ":(%d+):%s*(.*)")
+	if parsed_body then
+		body = parsed_body
+	end
+	local mapped_line = (type_(line_map) == "table" and line_map[pc]) or "?"
+	return "KRYPTH:" .. tostring(mapped_line) .. ": " .. body
+end
+	local function __KRYPTHUTILITYAG32()
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	check("L2 standard Lua types and math", (function()
+	expect(type_("") == "string" and type_(0) == "number" and type_(nil) == "nil", "type scalar semantics mismatch")
+	expect(type_(true) == "boolean" and type_({}) == "table" and type_(print) == "function", "type container semantics mismatch")
+	expect(math.floor(-1.25) == -2 and math.floor(1.9) == 1, "math.floor mismatch")
+	expect(math.ceil(1.2) == 2 and math.abs(-5) == 5, "math.ceil/math.abs mismatch")
+end))
+	check("L2 pcall return and error semantics", (function()
+	local ok, first, middle, last = pcall((function()
+	return 1, nil, 3
+end))
+	expect(ok and first == 1 and middle == nil and last == 3, "pcall multiple return semantics mismatch")
+	local error_ok, error_value = pcall((function()
+	error(17, 0)
+end))
+	expect(not error_ok and error_value == 17, "pcall error object semantics mismatch")
+end))
+	check("L2 table insert remove and sort", (function()
+	local values = { 10, 20, 30 }
+	expect(#values == 3, "table length mismatch")
+	table.insert(values, 2, 99)
+	expect(values[2] == 99 and #values == 4, "table.insert mismatch")
+	expect(table.remove(values, 2) == 99 and #values == 3, "table.remove mismatch")
+	local sorted = { 3, 1, 2 }
+	table.sort(sorted)
+	expect(sorted[1] == 1 and sorted[2] == 2 and sorted[3] == 3, "table.sort mismatch")
+end))
+	check("L2 string library primitives", (function()
+	expect(string.char(65, 66, 67) == "ABC", "string.char mismatch")
+	expect(string.byte("ABC", 2) == 66, "string.byte mismatch")
+	expect(string.sub("abcdef", 2, 4) == "bcd", "string.sub mismatch")
+	expect(string.rep("xy", 3) == "xyxyxy", "string.rep mismatch")
+end))
+	check("L2 numeric edge semantics", (function()
+	expect(math.min(9, 3, 7) == 3 and math.max(9, 3, 7) == 9, "math.min/max mismatch")
+	local nan = 0 / 0
+	expect(nan ~= nan and math.huge > 1e+308, "NaN/infinity mismatch")
+	expect(7 % 3 == 1 and 2 ^ 10 == 1024, "modulo/power mismatch")
+end))
+	check("L2 coroutine yield and resume", (function()
+	local thread = coroutine.create((function(a, b)
+	local resumed = coroutine.yield(a + b)
+	return resumed * 2
+end))
+	local first_ok, first_value = coroutine.resume(thread, 2, 3)
+	expect(first_ok and first_value == 5, "coroutine first resume mismatch")
+	local second_ok, second_value = coroutine.resume(thread, 4)
+	expect(second_ok and second_value == 8, "coroutine second resume mismatch")
+end))
+	check("L2 DataModel and workspace identity", (function()
+	local data_model = game
+	expect((type_(data_model) == "userdata") or (typeof(data_model) == "Instance"), "game type mismatch")
+	expect(data_model.ClassName == "DataModel", "game class mismatch")
+	expect(typeof(workspace) == "Instance" and workspace.Parent == data_model, "workspace parent/type mismatch")
+	expect(typeof(data_model:GetService("RunService")) == "Instance", "RunService lookup mismatch")
+end))
+	check("L2 Luau version and task API", (function()
+	expect(_VERSION == "Luau", "runtime is not Luau")
+	expect(type_(task) == "table", "task library missing")
+	expect(type_(task.spawn) == "function" and type_(task.defer) == "function", "task spawn/defer missing")
+	expect(type_(task.delay) == "function" and type_(task.wait) == "function", "task delay/wait missing")
+	expect(type_(task.cancel) == "function", "task.cancel missing")
+end))
+	check("L2 Instance event and connection lifecycle", (function()
+	local part = Instance.new("Part")
+	local connection
+	local ok, result = pcall((function()
+	connection = part:GetPropertyChangedSignal("Position"):Connect((function()
+
+end))
+	expect(typeof(connection) == "RBXScriptConnection" and connection.Connected == true, "connection creation mismatch")
+	connection:Disconnect()
+	expect(connection.Connected == false, "connection disconnect mismatch")
+	expect(part:IsA("BasePart") and part:IsA("PVInstance"), "Part class ancestry mismatch")
+	return true
+end))
+	if connection then
+		pcall((function()
+	connection:Disconnect()
+end))
+	end
+	part:Destroy()
+	expect(ok and result == true, "Instance event lifecycle failed")
+end))
+	check("L2 CurrentCamera ray semantics", (function()
+	local camera = workspace.CurrentCamera
+	if camera then
+		local ray = camera:ScreenPointToRay(100, 100)
+		expect(typeof(ray.Origin) == "Vector3" and typeof(ray.Direction) == "Vector3", "camera ray datatype mismatch")
+	end
+end))
+	check("L2 CFrame point transform round trip", (function()
+	local frame = CFrame.new(5, 2, 1)
+	local point = Vector3.new(1, 0, 0)
+	local restored = frame:PointToObjectSpace(frame:PointToWorldSpace(point))
+	expect((restored - point).Magnitude < 1e-06, "CFrame point round trip mismatch")
+end))
+	check("L2 Enum Font SourceSans", (function()
+	expect(Enum.Font.SourceSans.Name == "SourceSans", "Enum.Font.SourceSans mismatch")
+end))
+	check("L2 TweenService creation", (function()
+	local part = Instance.new("Part")
+	local tween
+	local ok, result = pcall((function()
+	tween = game:GetService("TweenService"):Create(part, TweenInfo.new(0.1), { Transparency = 1 })
+	expect(typeof(tween) == "Instance" and tween:IsA("Tween"), "TweenService result mismatch")
+	return true
+end))
+	if tween then
+		pcall((function()
+	tween:Destroy()
+end))
+	end
+	part:Destroy()
+	expect(ok and result == true, "TweenService creation failed")
+end))
+	check("L2 SoundService AmbientReverb", (function()
+	expect(typeof(game:GetService("SoundService").AmbientReverb) == "EnumItem", "AmbientReverb datatype mismatch")
+end))
+	check("L2 Lighting clock API", (function()
+	expect(type_(game:GetService("Lighting"):GetMinutesAfterMidnight()) == "number", "Lighting clock result mismatch")
+end))
+	check("L2 BindableEvent signal", (function()
+	local event = Instance.new("BindableEvent")
+	local connection
+	local ok, result = pcall((function()
+	expect(typeof(event) == "Instance" and typeof(event.Event) == "RBXScriptSignal", "BindableEvent signal type mismatch")
+	connection = event.Event:Connect((function()
+
+end))
+	expect(typeof(connection) == "RBXScriptConnection", "BindableEvent connection type mismatch")
+	return true
+end))
+	if connection then
+		pcall((function()
+	connection:Disconnect()
+end))
+	end
+	event:Destroy()
+	expect(ok and result == true, "BindableEvent signal check failed")
+end))
+	check("L2 UserInputService properties", (function()
+	local input = game:GetService("UserInputService")
+	expect(type_(input.TouchEnabled) == "boolean" and type_(input.KeyboardEnabled) == "boolean", "input capability properties mismatch")
+	expect(typeof(input:GetLastInputType()) == "EnumItem", "last input type mismatch")
+end))
+	check("L2 GuiService and StarterGui APIs", (function()
+	local gui_service = game:GetService("GuiService")
+	local top_left, bottom_right = gui_service:GetGuiInset()
+	expect(typeof(top_left) == "Vector2" and typeof(bottom_right) == "Vector2", "GUI inset datatype mismatch")
+	local starter_gui = game:GetService("StarterGui")
+	expect(type_(starter_gui:GetCoreGuiEnabled(Enum.CoreGuiType.All)) == "boolean", "CoreGui enabled result mismatch")
+end))
+	check("L2 Instance hierarchy semantics", (function()
+	local root = Instance.new("Folder")
+	local parent = Instance.new("Folder")
+	local child = Instance.new("Folder")
+	parent.Name = "Parent"
+	child.Name = "Child"
+	child.Parent = parent
+	parent.Parent = root
+	local ok, result = pcall((function()
+	expect(root:FindFirstChild("Parent") == parent, "direct child lookup mismatch")
+	expect(root:FindFirstChild("Child") == nil, "FindFirstChild returned a grandchild")
+	expect(parent:FindFirstChild("Child") == child, "nested child lookup mismatch")
+	return true
+end))
+	root:Destroy()
+	expect(ok and result == true, "Instance hierarchy check failed")
+end))
+	check("L2 HttpService GUID uniqueness", (function()
+	local http = game:GetService("HttpService")
+	local first = http:GenerateGUID(false)
+	local second = http:GenerateGUID(false)
+	expect(type_(first) == "string" and #first == 36 and first ~= second, "GUID generation mismatch")
+end))
+	check("L2 animation and mesh provider services", (function()
+	local animation_ok, animation_provider = pcall((function()
+	return game:GetService("AnimationClipProvider")
+end))
+	local mesh_ok, mesh_provider = pcall((function()
+	return game:GetService("MeshContentProvider")
+end))
+	if animation_ok and mesh_ok then
+		expect(animation_provider ~= mesh_provider, "provider services unexpectedly alias")
+		expect(animation_provider:IsA("AnimationClipProvider"), "AnimationClipProvider class mismatch")
+	end
+end))
+	check("L2 MemStorageService round trip when available", (function()
+	local service_ok, storage = pcall((function()
+	return game:GetService("MemStorageService")
+end))
+	if not service_ok or type_(storage.SetItem) ~= "function" or type_(storage.GetItem) ~= "function" then
+		return
+	end
+	local key = "KRYPTHUTILITYAG32_PROBE"
+	local write_ok = pcall((function()
+	storage:SetItem(key, "verified")
+end))
+	if not write_ok then
+		return
+	end
+	expect(storage:GetItem(key) == "verified", "MemStorageService round trip mismatch")
+end))
+	check("L2 DebugId uniqueness when permitted", (function()
+	local ok, game_id, workspace_id = pcall((function()
+	return game:GetDebugId(0), workspace:GetDebugId(0)
+end))
+	if ok then
+		expect(type_(game_id) == "string" and #game_id > 0 and game_id ~= workspace_id, "DebugId result mismatch")
+	end
+end))
+	check("L2 tostring metamethod semantics", (function()
+	local value = setmetatable({}, { __tostring = (function()
+	return "ok"
+end) })
+	expect(tostring(value) == "ok", "tostring metamethod mismatch")
+end))
+	check("L2 Instance attribute round trip", (function()
+	local folder = Instance.new("Folder")
+	local ok, value = pcall((function()
+	folder:SetAttribute("x", 123)
+	return folder:GetAttribute("x")
+end))
+	folder:Destroy()
+	expect(ok and value == 123, "attribute round trip mismatch")
+end))
+	check("L2 RaycastParams defaults", (function()
+	local params = RaycastParams.new()
+	params.CollisionGroup = "Default"
+	expect(params.IgnoreWater == false and params.CollisionGroup == "Default", "RaycastParams defaults mismatch")
+end))
+	check("L2 Enum EasingStyle Bounce", (function()
+	expect(Enum.EasingStyle.Bounce.Name == "Bounce", "EasingStyle.Bounce mismatch")
+end))
+	check("L2 loadstring compilation and execution", (function()
+	local fn = safe_loadstring("return 1 + 1", "")
+	if type_(fn) ~= "function" then
+		error("", 0)
+	end
+	local run_ok, value = pcall(fn)
+	expect(run_ok and value == 2, "compiled Luau probe did not return 2")
+end))
+end
+	__KRYPTHUTILITYAG32()
+	check("core globals", (function()
+	expect(type_(game) == "userdata", "game is not userdata")
+	expect(type_(workspace) == "userdata", "workspace is not userdata")
+	expect(rawequal(game:GetService("Workspace"), workspace), "Workspace identity split")
+	expect(type_(Instance) == "table" and type_(Instance.new) == "function", "Instance.new missing")
+	expect(type_(task) == "table", "task missing")
+	expect(type_(buffer) == "table", "buffer missing")
+	expect(type_(debug) == "table" and type_(debug.info) == "function", "debug.info missing")
+end))
+	check("runtime loader availability", (function()
+	local environment = getfenv(0)
+	local loader = environment and rawget(environment, "loadstring")
+	if type_(loader) ~= "function" then
+		loader = loadstring or load
+	end
+	expect(type_(loader) == "function", "loadstring/load runtime primitive missing")
+end))
+	check("numeric and binary semantics", (function()
+	local notANumber = 0 / 0
+	expect(notANumber ~= notANumber, "NaN comparison mismatch")
+	expect(1 / 0 == math.huge and -1 / 0 == -math.huge, "infinity semantics mismatch")
+	expect(tonumber("ff", 16) == 255, "base conversion mismatch")
+	expect(math.clamp(17, -4, 9) == 9, "math.clamp mismatch")
+	expect(math.round(2.5) == 3 and math.round(-2.5) == -3, "math.round mismatch")
+	expect(math.sign(-17) == -1 and math.sign(0) == 0 and math.sign(17) == 1, "math.sign mismatch")
+	expect(bit32.extract(240, 4, 4) == 15, "bit32.extract mismatch")
+	expect(bit32.replace(0, 15, 4, 4) == 240, "bit32.replace mismatch")
+	local packed = string.pack("<i2I2", -1234, 48879)
+	local signed, unsigned, nextOffset = string.unpack("<i2I2", packed)
+	expect(signed == -1234 and unsigned == 48879 and nextOffset == 5, "string pack/unpack mismatch")
+end))
+	check("binary string semantics", (function()
+	local binary = string.char(65, 0, 66, 255)
+	expect(#binary == 4, "binary string length mismatch")
+	expect(string.byte(binary, 1) == 65 and string.byte(binary, 2) == 0, "binary string prefix mismatch")
+	expect(string.byte(binary, 4) == 255, "binary string high byte mismatch")
+	expect(string.sub(binary, 2, 3) == string.char(0, 66), "binary string slice mismatch")
+	local calls = 0
+	local transformed, replacements = string.gsub("a1b2c3", "%d", (function(digit)
+	calls = calls + (1)
+	return tostring(10 - tonumber(digit))
+end))
+	expect(transformed == "a9b8c7", "string.gsub callback result mismatch")
+	expect(replacements == 3 and calls == 3, "string.gsub callback count mismatch")
+end))
+	check("UTF-8 semantics", (function()
+	expect(type_(utf8) == "table", "utf8 library missing")
+	local value = utf8.char(65, 233, 128578)
+	expect(utf8.len(value) == 3, "utf8.len mismatch")
+	expect(utf8.codepoint(value, 1) == 65, "first UTF-8 codepoint mismatch")
+	expect(utf8.codepoint(value, 2) == 233, "second UTF-8 codepoint mismatch")
+	expect(utf8.offset(value, 3) == 4, "UTF-8 offset mismatch")
+	local length, invalidByte = utf8.len(string.char(255))
+	expect(length == nil and invalidByte == 1, "invalid UTF-8 boundary mismatch")
+	local composed = utf8.char(233)
+	local decomposed = "e" .. utf8.char(769)
+	expect(type_(utf8.nfcnormalize) == "function", "utf8.nfcnormalize missing")
+	expect(type_(utf8.nfdnormalize) == "function", "utf8.nfdnormalize missing")
+	expect(utf8.nfcnormalize(decomposed) == composed, "NFC normalization mismatch")
+	expect(utf8.nfdnormalize(composed) == decomposed, "NFD normalization mismatch")
+	expect(utf8.nfcnormalize("\\225\\132\\135\\225\\133\\169\\225\\134\\184\\225\\132\\140\\225\\133\\161\\225\\134\\187i\\204\\132A\\204\\134\\204\\137\\225\\132\\144\\225\\133\\163\\225\\135\\130\\225\\132\\141\\225\\133\\169\\225\\134\\183\\225\\132\\130\\225\\133\\167\\225\\134\\186") == "\\235\\180\\133\\236\\158\\164\\196\\171\\225\\186\\178\\237\\132\\147\\236\\171\\140\\235\\133\\147", "extended NFC normalization mismatch")
+	expect(utf8.nfdnormalize("\\235\\177\\158\\235\\189\\136\\235\\162\\132\\237\\156\\160\\236\\169\\139") == "\\225\\132\\135\\225\\133\\163\\225\\134\\185\\225\\132\\136\\225\\133\\169\\225\\134\\175\\225\\132\\133\\225\\133\\170\\225\\134\\179\\225\\132\\146\\225\\133\\177\\225\\134\\175\\225\\132\\141\\225\\133\\164\\225\\135\\130", "extended NFD normalization mismatch")
+end))
+	check("table transformation semantics", (function()
+	local fallback = { inherited = 91 }
+	local metatable = { __index = fallback }
+	local marker = {}
+	local source = setmetatable({ 3, 1, 2, marker = marker }, metatable)
+	local clone = table.clone(source)
+	expect(clone ~= source, "table.clone reused table identity")
+	expect(clone.marker == marker, "table.clone was not shallow")
+	expect(getmetatable(clone) == metatable and clone.inherited == 91, "table.clone lost metatable")
+	table.sort(clone)
+	expect(clone[1] == 1 and clone[2] == 2 and clone[3] == 3, "table.sort mismatch")
+	local moved = { 1, 2, 3, 4 }
+	table.move(moved, 1, 3, 2, moved)
+	expect(moved[1] == 1 and moved[2] == 1 and moved[3] == 2 and moved[4] == 3, "overlapping table.move mismatch")
+	table.clear(clone)
+	expect(next(clone) == nil and getmetatable(clone) == metatable, "table.clear changed table identity")
+end))
+	check("raw table boundaries", (function()
+	local reads = 0
+	local writes = 0
+	local backing = { inherited = 31 }
+	local proxy = setmetatable({}, { __index = (function(_, key)
+	reads = reads + (1)
+	return backing[key]
+end), __newindex = (function(_, key, value)
+	writes = writes + (1)
+	backing[key] = value
+end) })
+	expect(rawget(proxy, "inherited") == nil and reads == 0, "rawget invoked __index")
+	expect(proxy.inherited == 31 and reads == 1, "normal read skipped __index")
+	rawset(proxy, "direct", 17)
+	expect(rawget(proxy, "direct") == 17 and writes == 0, "rawset invoked __newindex")
+	proxy.forwarded = 23
+	expect(backing.forwarded == 23 and writes == 1, "normal write skipped __newindex")
+end))
+	check("metamethod and evaluation semantics", (function()
+	local order = {}
+	local storage = {}
+	local proxy = setmetatable({}, { __index = (function(_, key)
+	table.insert(order, "read:" .. tostring(key))
+	return storage[key]
+end), __newindex = (function(_, key, value)
+	table.insert(order, "write:" .. tostring(key))
+	storage[key] = value
+end), __len = (function()
+	table.insert(order, "length")
+	return 19
+end), __call = (function(_, left, right)
+	table.insert(order, "call")
+	return left, nil, right
+end) })
+	proxy.marker = 23
+	expect(proxy.marker == 23, "metatable read/write mismatch")
+	expect(#proxy == 19, "__len result mismatch")
+	local first, middle, last = proxy("left", "right")
+	expect(first == "left" and middle == nil and last == "right", "__call return pack mismatch")
+	expect(table.concat(order, ",") == "write:marker,read:marker,length,call", "metamethod evaluation order mismatch")
+	local equalCalls = 0
+	local equalityMetatable = { __eq = (function(left, right)
+	equalCalls = equalCalls + (1)
+	return rawget(left, "value") == rawget(right, "value")
+end) }
+	expect(setmetatable({ value = 7 }, equalityMetatable) == setmetatable({ value = 7 }, equalityMetatable), "__eq result mismatch")
+	expect(equalCalls == 1, "__eq call count mismatch")
+end))
+	check("coroutine and vararg semantics", (function()
+	local thread = coroutine.create((function(initial)
+	local resumed = coroutine.yield("yielded", nil, initial + 1)
+	return "finished", resumed
+end))
+	expect(coroutine.status(thread) == "suspended", "new coroutine status mismatch")
+	local ok, first, middle, last = coroutine.resume(thread, 40)
+	expect(ok and first == "yielded" and middle == nil and last == 41, "coroutine yield pack mismatch")
+	expect(coroutine.status(thread) == "suspended", "yielded coroutine status mismatch")
+	local finished, label, value = coroutine.resume(thread, 99)
+	expect(finished and label == "finished" and value == 99, "coroutine resume result mismatch")
+	expect(coroutine.status(thread) == "dead", "finished coroutine status mismatch")
+	expect(not coroutine.resume(thread), "dead coroutine resumed")
+	local function count(...)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	return select("#", ...), table.pack(...)
+end
+	local amount, values = count(1, nil, 3, nil)
+	expect(amount == 4 and values.n == 4 and values[1] == 1 and values[3] == 3, "vararg nil preservation mismatch")
+	local wrapped = coroutine.wrap((function(left, right)
+	local resumedValue = coroutine.yield(left + right, nil)
+	return resumedValue * 2
+end))
+	local wrappedValue, wrappedNil = wrapped(7, 8)
+	expect(wrappedValue == 15 and wrappedNil == nil, "coroutine.wrap yield pack mismatch")
+	expect(wrapped(21) == 42, "coroutine.wrap completion mismatch")
+	local closing = coroutine.create((function()
+	coroutine.yield("paused")
+end))
+	local closeSetup, paused = coroutine.resume(closing)
+	expect(closeSetup and paused == "paused", "coroutine.close setup mismatch")
+	expect(coroutine.status(closing) == "suspended", "coroutine.close setup status mismatch")
+	local closeResults = table.pack(coroutine.close(closing))
+	expect(closeResults[1] == true, "coroutine.close rejected a suspended thread")
+	expect(coroutine.status(closing) == "dead", "closed coroutine did not become dead")
+	expect(not coroutine.resume(closing), "closed coroutine resumed")
+end))
+	check("library error boundaries", (function()
+	expectError("negative table.create", (function()
+	table.create(-1)
+end))
+	expectError("buffer read past end", (function()
+	buffer.readu8(buffer.create(0), 0)
+end))
+	expectError("buffer write past end", (function()
+	buffer.writeu32(buffer.create(3), 0, 1)
+end))
+	expectError("string.sub invalid receiver", (function()
+	string.sub({}, 1)
+end))
+	expectError("rawget invalid table", (function()
+	rawget(1, "x")
+end))
+end))
+	check("protected Luau stack overflow", (function()
+	local hardCap = 25000
+	local minimumDepth = 1024
+	local calls = 0
+	local expectedEnvironment
+	local function descend(depth)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	calls = depth
+	if not rawequal(getfenv(descend), expectedEnvironment) then
+		error("__harbor_recursive_environment_split__", 0)
+	end
+	if depth >= hardCap then
+		error("__harbor_depth_cap__", 0)
+	end
+	return descend(depth + 1) + 1
+end
+	expectedEnvironment = getfenv(descend)
+	local thread = coroutine.create((function()
+	local handlerCalls = 0
+	local class = "other-error"
+	local protected, transformed = xpcall((function()
+	return descend(1)
+end), (function(message)
+	handlerCalls = handlerCalls + (1)
+	local text = tostring(message)
+	if string.find(text, "C stack overflow", 1, true) then
+		class = "c-stack-overflow"
+	elseif string.find(text, "stack overflow", 1, true) then
+		class = "stack-overflow"
+	elseif string.find(text, "__harbor_depth_cap__", 1, true) then
+		class = "bounded-cap"
+	end
+	return string.reverse("deldnah")
+end))
+	return protected, transformed, class, handlerCalls
+end))
+	local resumed, protected, transformed, class, handlerCalls = coroutine.resume(thread)
+	expect(resumed, "stack probe coroutine did not resume")
+	expect(not protected, "recursive call unexpectedly completed")
+	expect(transformed == "handled", "stack overflow handler result mismatch")
+	expect(class == "stack-overflow", "wrong stack overflow class: " .. tostring(class))
+	expect(handlerCalls == 1, "stack overflow handler count mismatch")
+	expect(calls >= minimumDepth and calls < hardCap, "stack overflow depth was outside the bounded range")
+	expect(coroutine.status(thread) == "dead", "stack probe coroutine did not terminate")
+	local function smallRecursion(depth)
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	return (function() if depth == 0 then return 0 else return smallRecursion(depth - 1) + 1 end end)()
+end
+	local recovered, value = pcall(smallRecursion, 64)
+	expect(recovered and value == 64, "VM did not recover after stack overflow")
+end))
+	check("constructor metadata", (function()
+	checkNativeIntegrity("Path2DControlPoint.new", Path2DControlPoint.new, "new")
+	checkNativeIntegrity("UDim.new", UDim.new, "new")
+	checkNativeIntegrity("UDim2.new", UDim2.new, "new")
+	checkNativeIntegrity("Vector2.new", Vector2.new, "new")
+	checkNativeIntegrity("Vector3.new", Vector3.new, "new")
+	checkNativeIntegrity("Instance.new", Instance.new, "new")
+end))
+	check("executor closure classification", (function()
+	local environment = (function() if type_(getgenv) == "function" then return getgenv() else return getfenv(0) end end)()
+	local isCClosure = rawget(environment, "iscclosure")
+	local isLClosure = rawget(environment, "islclosure")
+	local function localClosure()
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	return 17
+end
+	if isCClosure ~= nil then
+		expect(type_(isCClosure) == "function", "iscclosure is not callable")
+		expect(isCClosure(UDim2.new) and not isCClosure(localClosure), "iscclosure classification mismatch")
+	end
+	if isLClosure ~= nil then
+		expect(type_(isLClosure) == "function", "islclosure is not callable")
+		expect(not isLClosure(UDim2.new) and isLClosure(localClosure), "islclosure classification mismatch")
+	end
+end))
+	check("function environments", (function()
+	expect(type_(getfenv) == "function", "getfenv missing")
+	expect(type_(setfenv) == "function", "setfenv missing")
+	local globalEnvironment = getfenv(UDim2.new)
+	expect(type_(globalEnvironment) == "table", "C function environment missing")
+	local changedC = pcall(setfenv, UDim2.new, {})
+	expect(not changedC, "setfenv changed a C closure")
+	local function localClosure()
+	if #("-- Protected by Krypthmor 1.0 --                            " .. "    ") ~= 64 then error("[ -$%{-~]", 0) end
+	return true
+end
+	local privateEnvironment = { marker = "private" }
+	setfenv(localClosure, privateEnvironment)
+	expect(rawequal(getfenv(localClosure), privateEnvironment), "Luau closure environment identity split")
+end))
+	check("task closure metadata", (function()
+	checkCMetadata("task.spawn", task.spawn, "spawn")
+	checkCMetadata("task.defer", task.defer, "defer")
+	checkCMetadata("task.delay", task.delay, "delay")
+	checkCMetadata("task.wait", task.wait, "wait")
+	checkCMetadata("task.cancel", task.cancel, "cancel")
+end))
+	check("task thread lifecycle", (function()
+	local ran = false
+	local completedThread = task.spawn((function(left, middle, right)
+	ran = left == 17 and middle == nil and right == 29
+end), 17, nil, 29)
+	expect(ran, "task.spawn did not run immediately")
+	expect(coroutine.status(completedThread) == "dead", "completed task.spawn thread was not dead")
+	local suspendedThread = task.spawn((function()
+	coroutine.yield()
+end))
+	expect(coroutine.status(suspendedThread) == "suspended", "yielding task.spawn thread was not suspended")
+	task.cancel(suspendedThread)
+	expect(coroutine.status(suspendedThread) == "dead", "task.cancel did not close a spawned thread")
+	local delayedThread = task.delay(517, (function()
+	error("delayed integrity callback ran before cancellation", 0)
+end))
+	expect(coroutine.status(delayedThread) == "suspended", "task.delay thread was not suspended")
+	task.cancel(delayedThread)
+	expect(coroutine.status(delayedThread) == "dead", "task.cancel did not close a delayed thread")
+end))
+	check("vector and Roblox datatype surface", (function()
+	expect(type_(vector) == "table" and type_(vector.create) == "function", "vector.create missing")
+	local nativeVector = vector.create(1.25, -2.5, 3.75)
+	expect(typeof(nativeVector) == "Vector3", "vector.create result type mismatch")
+	exact("vector.x", nativeVector.x, 1.25)
+	exact("vector.y", nativeVector.y, -2.5)
+	exact("vector.z", nativeVector.z, 3.75)
+	local vector2Value = Vector2.new(3, 4)
+	local vector3Value = Vector3.new(1, 2, 3)
+	exact("Vector2 magnitude", vector2Value.Magnitude, 5)
+	exactVector2("Vector2 addition", vector2Value + Vector2.new(2, -1), 5, 3)
+	expect(vector3Value.X == 1 and vector3Value.Y == 2 and vector3Value.Z == 3, "Vector3 components mismatch")
+end))
+	check("extended Roblox datatype semantics", (function()
+	local transform = CFrame.new(1, 2, 3) * CFrame.Angles(0, math.pi / 2, 0)
+	near("CFrame.Position.X", transform.Position.X, 1, 1e-06)
+	near("CFrame.Position.Y", transform.Position.Y, 2, 1e-06)
+	near("CFrame.Position.Z", transform.Position.Z, 3, 1e-06)
+	local transformedPoint = transform:PointToWorldSpace(Vector3.new(1, 0, 0))
+	near("CFrame point X", transformedPoint.X, 1, 1e-06)
+	near("CFrame point Y", transformedPoint.Y, 2, 1e-06)
+	near("CFrame point Z", transformedPoint.Z, 2, 1e-06)
+	local color = Color3.fromRGB(255, 128, 0)
+	near("Color3.R", color.R, 1, 1e-06)
+	near("Color3.G", color.G, 128 / 255, 1e-06)
+	near("Color3.B", color.B, 0, 1e-06)
+	local cyan = Color3.fromHSV(0.5, 1, 1)
+	near("Color3 HSV R", cyan.R, 0, 1e-06)
+	near("Color3 HSV G", cyan.G, 1, 1e-06)
+	near("Color3 HSV B", cyan.B, 1, 1e-06)
+	local rectangle = Rect.new(Vector2.new(1, 2), Vector2.new(4, 6))
+	expect(rectangle.Min == Vector2.new(1, 2) and rectangle.Max == Vector2.new(4, 6), "Rect endpoints mismatch")
+	expect(rectangle.Width == 3 and rectangle.Height == 4, "Rect dimensions mismatch")
+	local range = NumberRange.new(-2, 7)
+	expect(range.Min == -2 and range.Max == 7, "NumberRange bounds mismatch")
+end))
+	check("JSON serialization semantics", (function()
+	local httpService = game:GetService("HttpService")
+	local encoded = httpService:JSONEncode({ number = 17, boolean = true, string = "integrity", array = { "a", "b", "c" } })
+	local decoded = httpService:JSONDecode(encoded)
+	expect(decoded.number == 17 and decoded.boolean == true, "JSON scalar round-trip mismatch")
+	expect(decoded.string == "integrity", "JSON string round-trip mismatch")
+	expect(#decoded.array == 3 and decoded.array[1] == "a" and decoded.array[3] == "c", "JSON array round-trip mismatch")
+end))
+	check("DateTime UTC semantics", (function()
+	local timestamp = 1704164645123
+	local dateTime = DateTime.fromUnixTimestampMillis(timestamp)
+	expect(dateTime.UnixTimestampMillis == timestamp, "DateTime millisecond round-trip mismatch")
+	local universal = dateTime:ToUniversalTime()
+	expect(universal.Year == 2024 and universal.Month == 1 and universal.Day == 2 and universal.Hour == 3 and universal.Minute == 4 and universal.Second == 5 and universal.Millisecond == 123, "DateTime UTC component mismatch")
+end))
+	check("signal and connection identity", (function()
+	local event = Instance.new("BindableEvent")
+	local first = event.Event
+	local second = event.Event
+	expect(first == second, "repeated signal lookup lost semantic identity")
+	expect(not rawequal(first, second), "repeated signal lookup reused raw userdata identity")
+	expect(typeof(first) == "RBXScriptSignal", "signal typeof mismatch")
+	local firstConnect = first.Connect
+	local secondConnect = second.Connect
+	expect(not rawequal(firstConnect, secondConnect), "Connect lookup reused native closure identity")
+	checkNativeIntegrity("RBXScriptSignal.Connect A", firstConnect, "Connect")
+	checkNativeIntegrity("RBXScriptSignal.Connect B", secondConnect, "Connect")
+	local connection = first:Connect((function()
+
+end))
+	local disconnect = connection.Disconnect
+	checkNativeIntegrity("RBXScriptConnection.Disconnect", disconnect, "Disconnect")
+	expect(connection.Connected == true, "new connection is disconnected")
+	local missingSelf = pcall(connection.Disconnect)
+	expect(not missingSelf, "Disconnect accepted a missing receiver")
+	expect(connection.Connected == true, "missing-receiver call changed connection state")
+	connection:Disconnect()
+	expect(connection.Connected == false, "Disconnect did not clear Connected")
+	connection:Disconnect()
+	event:Destroy()
+end))
+	check("BindableFunction invocation", (function()
+	local bindable = Instance.new("BindableFunction")
+	bindable.OnInvoke = (function(left, right)
+	return left + right, nil, left * right
+end)
+	local sum, middle, product = bindable:Invoke(6, 7)
+	expect(sum == 13 and middle == nil and product == 42, "BindableFunction return pack mismatch")
+	bindable:Destroy()
+end))
+	check("RunService context", (function()
+	local runService = game:GetService("RunService")
+	checkNativeIntegrity("RunService.IsStudio", runService.IsStudio, "IsStudio")
+	checkNativeIntegrity("RunService.IsClient", runService.IsClient, "IsClient")
+	checkNativeIntegrity("RunService.IsServer", runService.IsServer, "IsServer")
+	local isStudio = runService:IsStudio()
+	local isClient = runService:IsClient()
+	local isServer = runService:IsServer()
+	expect(type_(isStudio) == "boolean", "IsStudio did not return boolean")
+	expect(type_(isClient) == "boolean", "IsClient did not return boolean")
+	expect(type_(isServer) == "boolean", "IsServer did not return boolean")
+	expect(not (isClient and isServer) or isStudio, "non-Studio runtime reports both client and server")
+	expect(not pcall(runService.IsStudio), "IsStudio accepted dot-call without receiver")
+	expect(not pcall(runService.IsClient), "IsClient accepted dot-call without receiver")
+	expect(not pcall(runService.IsServer), "IsServer accepted dot-call without receiver")
+end))
+	check("attribute snapshot and reparenting", (function()
+	local firstParent = Instance.new("Folder")
+	local secondParent = Instance.new("Folder")
+	local child = Instance.new("Folder")
+	child.Name = "lock tf in stop logging ts bruh"
+	child:SetAttribute("TestAttrAlpha", "verified")
+	child:SetAttribute("TestAttrBeta", "verified")
+	child:SetAttribute("TestAttrGamma", 100)
+	child:SetAttribute("TestAttrDelta", 100)
+	local snapshot = child:GetAttributes()
+	expect(snapshot["TestAttrAlpha"] == "verified" and snapshot["TestAttrBeta"] == "verified" and snapshot["TestAttrGamma"] == 100 and snapshot["TestAttrDelta"] == 100, "attribute snapshot mismatch")
+	snapshot["TestAttrAlpha"] = "changed"
+	local getAttribute = child:GetAttribute("label")
+	expect(getAttribute == nil and child:GetAttribute("TestAttrAlpha") == "verified", "attribute snapshot aliased live state")
+	child.Parent = firstParent
+	expect(firstParent:FindFirstChild("lock tf in stop logging ts bruh") == child, "first parent lookup mismatch")
+	child.Parent = secondParent
+	expect(firstParent:FindFirstChild("lock tf in stop logging ts bruh") == nil, "old parent retained reparented child")
+	expect(secondParent:FindFirstChild("lock tf in stop logging ts bruh") == child and child.Parent == secondParent, "new parent lookup mismatch")
+	firstParent:Destroy()
+	secondParent:Destroy()
+end))
+	check("Enum behavior", (function()
+	local enumType = Enum.HumanoidStateType
+	checkNativeIntegrity("EnumType.FromName", enumType.FromName, "FromName")
+	checkNativeIntegrity("EnumType.FromValue", enumType.FromValue, "FromValue")
+	expect(not rawequal(enumType.FromName, enumType.FromName), "FromName lookup should produce a fresh closure")
+	expect(not rawequal(enumType.FromValue, enumType.FromValue), "FromValue lookup should produce a fresh closure")
+	expect(enumType:FromName("X") == nil, "unknown Enum name did not return nil")
+	expect(enumType:FromValue(0) == Enum.HumanoidStateType.FallingDown, "Enum value 0 mismatch")
+	expect(typeof(Enum.HumanoidStateType.FallingDown) == "EnumItem", "Enum item typeof mismatch")
+	expect(not pcall(enumType.FromName), "FromName accepted a missing receiver")
+	expect(not pcall(enumType.FromValue), "FromValue accepted a missing receiver")
+end))
+	check("Instance lifecycle", (function()
+	local folder = Instance.new("Folder")
+	checkNativeIntegrity("Instance.IsA", folder.IsA, "IsA")
+	checkCMetadata("Instance.Destroy", folder.Destroy, "Destroy")
+	checkCMetadata("Instance.GetChildren", folder.GetChildren, "GetChildren")
+	checkCMetadata("DataModel.GetService", game.GetService, "GetService")
+	folder.Name = "still logging ts bruh?"
+	expect(folder:IsA("Folder"), "Folder:IsA('Folder') failed")
+	expect(folder:IsA("Instance"), "Folder:IsA('Instance') failed")
+	expect(not folder:IsA("Part"), "Folder:IsA('Part') succeeded")
+	folder:SetAttribute("TestAttrOne", 17)
+	folder:SetAttribute("TestAttrTwo", 17)
+	folder:Destroy()
+	expect(folder.Parent == nil, "destroyed reference retained Parent")
+	expect(folder.Name == "still logging ts bruh?", "destroyed reference lost Name")
+	local markerValue = folder:GetAttribute("marker")
+	local getChildren = folder:GetChildren()
+	expect(markerValue == nil and folder:GetAttribute("TestAttrOne") == 17 and folder:GetAttribute("TestAttrTwo") == 17, "destroyed reference lost attributes")
+	expect(#getChildren == 0, "destroyed reference returned children")
+end))
+	check("destroyed parent behavior", (function()
+	local parent = Instance.new("Folder")
+	parent.Name = "just leave bruh quit already"
+	parent:Destroy()
+	local assignedChild = Instance.new("Folder")
+	assignedChild.Name = "get tf out bruh stop logging ts"
+	local assigned = pcall((function()
+	assignedChild.Parent = parent
+end))
+	local constructed, constructedChild = pcall(Instance.new, "Folder", parent)
+	expect(assigned and assignedChild.Parent == parent, "assignment rejected a destroyed parent reference")
+	expect(constructed and constructedChild.Parent == parent, "Instance.new rejected a destroyed parent reference")
+	expect(parent:FindFirstChild("get tf out bruh stop logging ts") == assignedChild, "destroyed parent lost assigned child")
+	expect(#parent:GetChildren() == 2, "destroyed parent child registry mismatch")
+	assignedChild:Destroy()
+	constructedChild:Destroy()
+end))
+	check("Enum Axis behavior", (function()
+	local axis = Enum.Axis.X
+	expect(axis.Name == "X" and axis.Value == 0, "Enum.Axis.X fields mismatch")
+	expect(axis.EnumType == Enum.Axis, "Enum.Axis.X EnumType mismatch")
+	expect(typeof(axis) == "EnumItem" and tostring(axis) == "Enum.Axis.X", "Enum.Axis.X identity mismatch")
+	expect(axis:IsA("Axis"), "Enum.Axis.X failed IsA('Axis')")
+	expect(not axis:IsA("EnumItem") and not axis:IsA("X"), "Enum.Axis.X accepted an invalid IsA class")
+	expect(Enum.Axis:FromName("X") == axis, "Enum.Axis FromName mismatch")
+	expect(Enum.Axis:FromValue(0) == axis, "Enum.Axis FromValue mismatch")
+	expect(Enum.Axis:FromName("__missing") == nil, "Enum.Axis accepted an unknown name")
+	expect(Enum.Axis:FromValue(-999) == nil, "Enum.Axis accepted an unknown value")
+end))
+	check("Path2D release-729 precision", (function()
+	local holder = Instance.new("ScreenGui")
+	holder.Name = "get tf outta here"
+	holder.Parent = game:GetService("StarterGui")
+	local frame = Instance.new("Frame")
+	frame.Size = UDim2.fromOffset(100, 100)
+	frame.Parent = holder
+	local path = Instance.new("Path2D")
+	path.Parent = frame
+	local zero = UDim2.new()
+	local ok, result = pcall((function()
+	path:SetControlPoints({ Path2DControlPoint.new(UDim2.new(0.125, -5, 0, -2), UDim2.new(0, 4, 0, 7), zero), Path2DControlPoint.new(UDim2.new(0, -9, 0.1875, 1), zero, UDim2.new(0, 7, 0, 6)), Path2DControlPoint.new(UDim2.new(0, 3, 0.25, -8), UDim2.new(0, 4, 0, -2), zero), Path2DControlPoint.new(UDim2.new(0, 0, 0, -1), UDim2.new(0, 5, 0, -7), zero), Path2DControlPoint.new(UDim2.new(0, -3, 0.25, -6), zero, zero) })
+	return { length = path:GetLength(), tangent = path:GetTangentOnCurve(0.699999988079071), arcPositionA = path:GetPositionOnCurveArcLength(0.7142857313156128), arcPositionB = path:GetPositionOnCurveArcLength(0.8888888955116272), arcTangentA = path:GetTangentOnCurveArcLength(0.8666666746139526), arcTangentB = path:GetTangentOnCurveArcLength(0.6153846383094788), endpoint = path:GetPositionOnCurveArcLength(1) }
+end))
+	holder:Destroy()
+	expect(ok, result)
+	near("Path2D length", result.length, 86.37268829345703, 1e-05)
+	nearVector2("Path2D tangent", result.tangent, -7.19999885559082, 1.1999969482421875, 1e-07)
+	nearUDim2("Path2D arc A", result.arcPositionA, 0.030102645978331566, 0, -0.01087619736790657, 0, 5e-08)
+	nearUDim2("Path2D arc B", result.arcPositionB, -0.01576382666826248, 0, 0.09509218484163284, 0, 5e-08)
+	nearVector2("Path2D arc tangent A", result.arcTangentA, -3, 20, 1e-07)
+	nearVector2("Path2D arc tangent B", result.arcTangentB, 0.8667373657226562, -35.676513671875, 1e-07)
+	nearUDim2("Path2D endpoint wrap", result.endpoint, 0.07500000298023224, 0, -0.019999999552965164, 0, 5e-08)
+end))
+	if failures > 0 or EdG ~= EdG_expected then
+		return false, EdG
+	end
+	return true, EdG
+end
+	local guard_ok, guard_result, __KRYPTH_EDG_VALUE = pcall(__KRYPTH_TAMPER_EXEC)
+	if not guard_ok or guard_result ~= true then
+		warn("[Krypthmor 1.0] Environment Check Failed")
+		return
+	end
+	__KRYPTH_EDG_RUNTIME_KEY = __KRYPTH_EDG_VALUE
+	warn("[Krypthmor 1.0] Environment Tested")
+end
+end)
+if not __KRYPTH_GUARD_OK then
+	__KRYPTH_WARN("[Krypthmor 1.0] Environment Check Failed")
+end
+`)}
+  local guardConfig = {
+    LuaVersion = ${d(e.luaVersion)},
+    PrettyPrint = false,
+    VarNamePrefix = "",
+    Seed = ${Math.max(1,Math.floor(e.seed))},
+    NameGenerator = "MangledShuffled",
+    Steps = {
+      { Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
+      { Name = "ConstantArray", Settings = { Threshold = 1, StringsOnly = true, Shuffle = true, Rotate = true, LocalWrapperThreshold = 0 } },
+      { Name = "ProxifyLocals", Settings = { LiteralType = "string" } },
+      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 2, MaxLength = 6, ConcatenationType = "custom", CustomFunctionType = "global" } },
+      { Name = "NumbersToExpressions", Settings = { Threshold = 0.15, NumberRepresentationMutation = true } },
+    },
+  }
+  local guardOutput = Prometheus.Pipeline:fromConfig(guardConfig):apply(guardSource, "krypthmor_guard.lua")
   local config = {
     LuaVersion = ${d(e.luaVersion)},
     PrettyPrint = false,
@@ -14227,7 +15242,11 @@ end)
   ${e.useLuaEPipeline?``:`config.PrettyPrint = ${e.prettyPrint?`true`:`false`}`}
   config.Seed = ${Math.max(1,Math.floor(e.seed))}
 
-  return Prometheus.Pipeline:fromConfig(config):apply(source, filename)
+  local output = Prometheus.Pipeline:fromConfig(config):apply(source, filename)
+  if guardOutput ~= "" and type(guardOutput) == "string" then
+    return guardOutput .. "\\n" .. output
+  end
+  return output
 end, debug.traceback)
 
 return { ok = ok, output = ok and outputOrError or "", error = ok and "" or outputOrError, logs = logs }
@@ -14262,4 +15281,5 @@ if not ok then
 end
 
 return { ok = ok, output = "", error = ok and "" or err, logs = logs }
-`}function y(e){return Array.isArray(e)?e.map(e=>({level:e.level===`warn`||e.level===`error`||e.level===`debug`?e.level:`info`,message:String(e.message??``)})):[]}async function b(e){let t=[],n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0});let t=_(e),r=await n.doString(t);if(r.ok===!1)return{ok:!1,error:String(r.error??`Prometheus failed`),logs:y(r.logs)};let i=String(r.output??``);return e.useLuaEPipeline&&(i=`return setmetatable({}, {__call = function(...) ${i} end})`),i=f+i,{ok:!0,output:i,logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:t}}finally{n?.global.close()}}async function x(e,t){let n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0}),t&&n.global.set?.(`__prometheusPushLog`,(e,...n)=>{t({level:e===`warn`||e===`error`||e===`debug`?e:`info`,message:n.map(e=>String(e)).join(` `)})});let r=await n.doString(v(e));return r.ok===!1?{ok:!1,error:String(r.error??`Script execution failed`),logs:y(r.logs)}:{ok:!0,output:f+String(r.output??``),logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:[]}}finally{n?.global.close()}}export{c as n,x as runLuaScript,b as runPrometheus,o as t};
+`}function y(e){return Array.isArray(e)?e.map(e=>({level:e.level===`warn`||e.level===`error`||e.level===`debug`?e.level:`info`,message:String(e.message??``)})):[]}async function b(e){let t=[],n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0});let t=_(e),r=await n.doString(t);if(r.ok===!1)return{ok:!1,error:String(r.error??`Prometheus failed`),logs:y(r.logs)};let i=String(r.output??``);return e.useLuaEPipeline&&(i=`return setmetatable({}, {__call = function(...) ${i} end})`),i=f+`--// This file was protected by Krypthmor 1.0 --
+`+i,{ok:!0,output:i,logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:t}}finally{n?.global.close()}}async function x(e,t){let n=null;try{n=await new(await(h()))(m(l)).createEngine({openStandardLibs:!0}),t&&n.global.set?.(`__prometheusPushLog`,(e,...n)=>{t({level:e===`warn`||e===`error`||e===`debug`?e:`info`,message:n.map(e=>String(e)).join(` `)})});let r=await n.doString(v(e));return r.ok===!1?{ok:!1,error:String(r.error??`Script execution failed`),logs:y(r.logs)}:{ok:!0,output:f+String(r.output??``),logs:y(r.logs)}}catch(e){return{ok:!1,error:e instanceof Error?e.message:String(e),logs:[]}}finally{n?.global.close()}}export{c as n,x as runLuaScript,b as runPrometheus,o as t};

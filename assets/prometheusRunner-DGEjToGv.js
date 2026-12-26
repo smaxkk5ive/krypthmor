@@ -14019,7 +14019,7 @@ return {
     Presets = Presets;
 }
 
-`};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}let f=null;function p(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function m(){return f||=import(`./dist-DpnESx5V.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const h=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
+`};function d(e){let t=``;for(;e.includes(`]${t}]`);)t+=`=`;return`[${t}[${e}]${t}]`}let f=null;function p(e){if(typeof process<`u`&&process.versions?.node){let t=e.startsWith(`/@fs/`)?e.slice(4):e;if(t.startsWith(`file://`))try{return new URL(t).pathname.replace(/^\/([A-Za-z]:)/,`$1`)}catch{}return t=t.replace(/^\/([A-Za-z]:)/,`$1`)}return e}async function m(){return f||=import(`./dist-C3AwI6el.js`).then(e=>/* @__PURE__ */ c(e.default,1)).then(e=>{let t=globalThis.wasmoon?.LuaFactory,n=e.LuaFactory,r=e.default?.LuaFactory,i=t??n??r;if(typeof i!=`function`)throw Error(`Unable to resolve LuaFactory export from wasmoon.`);return i})}const h=Object.entries(u).map(([e,t])=>{let n=`@/src/${e.split(`.`).join(`/`)}.lua`;return`
 package.preload[ ${d(e)} ] = function(...)
   local chunk, err = load(${d(t)}, ${d(n)}, "t")
   if not chunk then
@@ -15082,8 +15082,8 @@ end
       { Name = "EncryptStrings", Settings = { HoistVmStrings = true } },
       { Name = "ConstantArray", Settings = { Threshold = 1, StringsOnly = true, Shuffle = true, Rotate = true, LocalWrapperThreshold = 0 } },
       { Name = "ProxifyLocals", Settings = { LiteralType = "string" } },
-      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 2, MaxLength = 6, ConcatenationType = "custom", CustomFunctionType = "global" } },
-      { Name = "NumbersToExpressions", Settings = { Threshold = 0.15, NumberRepresentationMutation = true } },
+      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 8, MaxLength = 16, ConcatenationType = "custom", CustomFunctionType = "global" } },
+      { Name = "NumbersToExpressions", Settings = { Threshold = 0.05, NumberRepresentationMutation = true } },
     },
   }
   local guardOutput = Prometheus.Pipeline:fromConfig(guardConfig):apply(guardSource, "krypthmor_guard.lua")
@@ -15100,8 +15100,8 @@ end
       { Name = "ConstantArray", Settings = { Threshold = 1, StringsOnly = true, Shuffle = true, Rotate = true, LocalWrapperThreshold = 0 } },
       { Name = "Cff", Settings = { ExcludeVm = true } },
       { Name = "ProxifyLocals", Settings = { LiteralType = "string" } },
-      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 2, MaxLength = 6, ConcatenationType = "custom", CustomFunctionType = "global" } },
-      { Name = "NumbersToExpressions", Settings = { Threshold = 0.15, NumberRepresentationMutation = true } },
+      { Name = "SplitStrings", Settings = { Threshold = 1, MinLength = 8, MaxLength = 16, ConcatenationType = "custom", CustomFunctionType = "global" } },
+      { Name = "NumbersToExpressions", Settings = { Threshold = 0.05, NumberRepresentationMutation = true } },
     },
   }
   source = ${d(`-- anti-env / anti-hook / anti-tamper core (baked in before obfuscation)
